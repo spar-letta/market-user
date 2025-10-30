@@ -1,0 +1,142 @@
+version: '3.8'
+services:
+  discovery-service:
+    image: dockersimiyu/tiscovery
+    pull_policy: always
+    container_name: discovery-service
+    ports:
+      - 8761:8761
+    restart: always
+    networks:
+      - market-net
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  gateway:
+    image: dockersimiyu/gateway-service
+    pull_policy: always
+    container_name: gateway-service
+    environment:
+      - eureka.client.service-url.defaultZone=http://discovery-service:8761/eureka
+    ports:
+      - 8080:8080
+    restart: always
+    depends_on:
+      - discovery-service
+    networks:
+      - market-net
+    links:
+      - user-management-service
+      - product-service
+      - file-service
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  user-management-service:
+    image: dockersimiyu/market-user
+    pull_policy: always
+    ports:
+      - 8081:8081
+    environment:
+      - spring.datasource.url=jdbc:postgresql://postgres-market:5432/market
+      - spring.datasource.username=postgres
+      - spring.datasource.password=pool
+      - spring.rabbitmq.host=rabbitmq
+      - spring.rabbitmq.port=5672
+      - spring.rabbitmq.username=guest
+      - spring.rabbitmq.password=guest
+    networks:
+      - market-net
+    restart: always
+    depends_on:
+      - mydb
+      - discovery-service
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  product-service:
+    image: dockersimiyu/market-product
+    pull_policy: always
+    ports:
+      - 8082:8082
+    environment:
+      - spring.datasource.url=jdbc:postgresql://postgres-market:5432/market
+      - spring.datasource.username=postgres
+      - spring.datasource.password=pool
+      - spring.rabbitmq.host=rabbitmq
+      - spring.rabbitmq.port=5672
+      - spring.rabbitmq.username=guest
+      - spring.rabbitmq.password=guest
+    networks:
+      - market-net
+    restart: always
+    depends_on:
+      - mydb
+      - discovery-service
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  file-service:
+    image: dockersimiyu/market-file
+    pull_policy: always
+    ports:
+      - 8083:8083
+    environment:
+      - spring.datasource.url=jdbc:postgresql://postgres-market:5432/market
+      - spring.datasource.username=postgres
+      - spring.datasource.password=pool
+      - spring.rabbitmq.host=rabbitmq
+      - spring.rabbitmq.port=5672
+      - spring.rabbitmq.username=guest
+      - spring.rabbitmq.password=guest
+    networks:
+      - market-net
+    restart: always
+    depends_on:
+      - mydb
+      - discovery-service
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  mydb:
+    image: postgres:latest
+    container_name: postgres-market
+    ports:
+      - 54321:5432
+    environment:
+      - POSTGRES_DB=market
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=pool
+    volumes:
+      - /home/enock/Desktop/markets:/var/lib/postgresql/17/items
+    networks:
+      - market-net
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - 5672:5672
+      - 15672:15672
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - market-net
+volumes:
+  rabbitmq_data: {}
+networks:
+  market-net: {}
