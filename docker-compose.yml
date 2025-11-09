@@ -15,7 +15,7 @@ services:
         max-size: 10m
         max-file: '3'
   gateway:
-    image: dockersimiyu/gateway-service
+    image: dockersimiyu/market-gateway
     pull_policy: always
     container_name: gateway-service
     environment:
