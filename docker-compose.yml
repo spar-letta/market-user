@@ -104,6 +104,9 @@ services:
     depends_on:
       - mydb
       - discovery-service
+    volumes:
+      - ./file-storage/uploads:/root/myapp/uploads
+      - ./file-storage/files:/root/myapp/files
     logging:
       driver: json-file
       options:
@@ -138,5 +141,7 @@ services:
       - market-net
 volumes:
   rabbitmq_data: {}
+  file_uploads: {}
+  file_files: {}
 networks:
   market-net: {}

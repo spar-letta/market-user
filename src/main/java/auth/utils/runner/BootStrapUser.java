@@ -36,7 +36,8 @@ public class BootStrapUser extends BaseFile implements CommandLineRunner {
     public void run(String... args) throws Exception {
         Role rolePrivileges = createRolePrivileges("ROLE_ADMINISTRATOR", Arrays.asList("CREATE_USER", "READ_USERS", "UPDATE_USER",
                 "DELETE_USER", "READ_PRODUCTS", "CREATE_PRODUCT", "UPDATE_PRODUCT", "DELETE_PRODUCT",
-                "READ_FILES", "VIEW_FILE", "UPLOAD_FILE", "CREATE_LIKE", "READ_LIKES"));
+                "READ_FILES", "VIEW_FILE", "UPLOAD_FILE", "CREATE_LIKE", "READ_LIKES", "CREATE_COMMENT",
+                "UPDATE_COMMENT","READ_COMMENT", "DELETE_COMMENT"));
 
         CreateUserDTO req = new CreateUserDTO();
         req.setFirstName("evans");

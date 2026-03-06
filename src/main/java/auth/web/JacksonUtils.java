@@ -6,9 +6,6 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import java.io.IOException;
 import java.text.DateFormat;
 
-/**
- * Created by daniel.olanga on 11/22/2015.
- */
 public class JacksonUtils {
 
     private static final ObjectMapper mapper;

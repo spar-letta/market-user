@@ -1,6 +1,6 @@
 spring:
   profiles:
-    active: docker  # Change to 'docker' or 'local'
+    active: local  # Change to 'docker' or 'local'
 
 server:
   servlet:
